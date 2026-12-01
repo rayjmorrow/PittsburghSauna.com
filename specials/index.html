@@ -11,16 +11,7 @@
 <main><section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Limited-Time Pittsburgh Sauna Offer</div><h1>SPECIAL SAVINGS</h1><h2>Exclusive savings on your next project.</h2><p>Answer a few quick questions and we’ll email you the special savings available for your project.</p><div class="deadline">SALE ENDS SOON</div><div class="hero-points"><span>Exclusive savings</span><span>Personalized for you</span><span>Limited-time offer</span></div><a class="btn" href="#questionnaire">Get My Special Offer →</a></div></div></section>
 <section class="strip"><div class="wrap stripgrid"><div class="stripitem"><b>PERSONALIZED</b><span>Your offer is prepared for you based on what you’re shopping for.</span></div><div class="stripitem"><b>LIMITED-TIME SALE</b><span>Current special savings end soon.</span></div><div class="stripitem"><b>EXCLUSIVE OFFER</b><span>Complete the questionnaire and we’ll send the current savings available for your project.</span></div></div></section>
 <section class="section" id="questionnaire"><div class="wrap"><div class="head"><div class="eyebrow">Special Savings Questionnaire</div><h2>Tell us what you’re planning.</h2><div class="sub">A few quick answers help us match the current promotion to what you’re actually shopping for.</div></div>
-<form class="form-card" id="savingsForm" action="https://formsubmit.co/ray@hottubfactoryoutlet.com" method="POST">
-<input type="hidden" name="source" value="PittsburghSauna.com - Special Savings">
-<input type="hidden" name="_subject" value="Pittsburgh Sauna Lead">
-<input type="hidden" name="_cc" value="steve@hottubfactoryoutlet.com">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_url" value="https://pittsburghsauna.com/specials/">
-<input type="hidden" id="replyTo" name="_replyto" value="">
-<input type="hidden" id="autoResponse" name="_autoresponse" value="Thanks for requesting Pittsburgh Sauna Special Savings.">
-<input type="hidden" id="nextUrl" name="_next" value="https://pittsburghsauna.com/specials/voucher/">
-<input type="hidden" id="voucherValue" name="voucher_value"><input type="hidden" id="voucherExpires" name="voucher_expires"><input type="hidden" id="voucherCode" name="voucher_code"><input type="hidden" id="voucherUrl" name="YOUR_DUCK_BUCKS_VOUCHER">
+<form class="form-card" id="savingsForm" method="POST" action="https://hot-tub-factory-outlet.onrender.com/lead">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="form-grid">
 <div class="field"><label>First name</label><input id="firstName" name="first_name" required></div><div class="field"><label>Last name</label><input id="lastName" name="last_name" required></div>
@@ -31,23 +22,36 @@
 <div class="field"><label>Preferred showroom</label><select name="preferred_showroom"><option>Monroeville</option><option>Wexford</option><option>No preference</option></select></div><div class="field"><label>Best way to reach you</label><select name="preferred_contact"><option>Email</option><option>Phone</option><option>Text</option></select></div>
 <div class="field full"><label>Anything we should know?</label><textarea name="notes"></textarea></div>
 <div class="field full"><label class="check"><input type="checkbox" name="consent" value="Yes" required><span>I agree that Hot Tub Factory Outlet may email me my requested special savings and contact me about this inquiry.</span></label></div></div>
-<div class="submit-row"><button class="btn" type="submit">Get My Special Offer →</button><span class="privacy">We’ll use this information to respond to your request and deliver the current offer.</span></div></form></div></section>
+<div class="submit-row"><button class="btn" type="submit">Get My Special Offer →</button><span class="privacy">We’ll use this information to respond to your request and deliver the current offer.</span></div><p id="leadStatus" role="status" aria-live="polite"></p></form></div></section>
 <section class="section how"><div class="wrap"><div class="head"><div class="eyebrow">Here’s How It Works</div><h2>Three simple steps.</h2></div><div class="howgrid"><article class="howitem"><div class="num">1</div><h3>Tell us what interests you</h3><p>Answer a few quick questions about the products and project you’re considering.</p></article><article class="howitem"><div class="num">2</div><h3>Receive the current special</h3><p>We’ll prepare the offer in your name and email it directly to you.</p></article><article class="howitem"><div class="num">3</div><h3>Use your special savings</h3><p>Your emailed offer will include the details and terms for the current promotion.</p></article></div></div></section>
 <section class="fineprint"><div class="wrap">Special savings are valid only on qualifying purchases and subject to the terms shown on the offer. <b>Sauna offers are valid toward the purchase of a complete sauna and exclude heaters and accessories purchased separately.</b> Offers may not be combined unless specifically stated. Product, minimum-purchase and other eligibility requirements may apply.</div></section></main>
 <footer class="footer"><div class="wrap">Pittsburgh Sauna — a dedicated sauna experience from Hot Tub Factory Outlet. · <a href="../">Home</a> · <a href="../maax-saunas/">MAAX Saunas</a> · <a href="../cal-saunas/">Cal Saunas</a></div></footer>
 <script>
 const form=document.getElementById('savingsForm');
-form.addEventListener('submit',function(){
- const first=document.getElementById('firstName').value.trim(),last=document.getElementById('lastName').value.trim(),name=(first+' '+last).trim();
- const email=document.getElementById('customerEmail').value.trim();
- document.getElementById('replyTo').value=email;
- const exp=new Date();exp.setDate(exp.getDate()+18);
- const expires=exp.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
- const code='PS-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
- const url='https://pittsburghsauna.com/specials/voucher/?v=3&name='+encodeURIComponent(name)+'&expires='+encodeURIComponent(expires)+'&code='+encodeURIComponent(code);
- document.getElementById('voucherValue').value='$500 Duck Bucks';document.getElementById('voucherExpires').value=expires;document.getElementById('voucherCode').value=code;document.getElementById('voucherUrl').value=url;document.getElementById('nextUrl').value=url;
- document.getElementById('autoResponse').value='Your personalized $500 Pittsburgh Sauna Duck Bucks voucher is ready: '+url+' It is issued to '+name+' and expires '+expires+'. Valid toward the purchase of a qualifying complete sauna. Excludes heaters and accessories purchased separately. Ray or Steve from Hot Tub Factory Outlet will follow up shortly. Questions? Call 412-326-0361.';
- const fd=new FormData(form); const payload={subject:'Pittsburgh Sauna Lead Backup',source:'PittsburghSauna.com - Special Savings BACKUP'}; fd.forEach((v,k)=>{if(!k.startsWith('_'))payload[k]=v}); payload.voucher_url=url; payload.voucher_code=code; payload.voucher_expires=expires;
- ['ray@hottubfactoryoutlet.com','steve@hottubfactoryoutlet.com'].forEach(recipient=>{try{fetch('https://formsubmit.co/ajax/'+recipient,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});}catch(e){}});
+const status=document.getElementById('leadStatus'),button=form.querySelector('button[type=submit]');
+let pending=null;
+form.addEventListener('submit',async function(event){
+ event.preventDefault();
+ if(button.disabled)return;
+ const fd=Object.fromEntries(new FormData(form));
+ if(fd._honey)return;
+ const first=fd.first_name.trim(),last=fd.last_name.trim(),name=(first+' '+last).trim();
+ const fingerprint=JSON.stringify(fd);
+ if(!pending||pending.fingerprint!==fingerprint){
+  const exp=new Date();exp.setDate(exp.getDate()+18);
+  const expires=exp.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const submissionId=crypto.randomUUID(),code='PS-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+submissionId.slice(0,8).toUpperCase();
+  const url='https://pittsburghsauna.com/specials/voucher/?v=3&name='+encodeURIComponent(name)+'&expires='+encodeURIComponent(expires)+'&code='+encodeURIComponent(code);
+  const note=Object.entries({Interest:fd.interest,'Sauna type':fd.sauna_type,Timeline:fd.timeline,ZIP:fd.zip,'Preferred showroom':fd.preferred_showroom,'Preferred contact':fd.preferred_contact,Notes:fd.notes,Consent:fd.consent,'Voucher code':code,'Voucher expires':expires,'Voucher URL':url}).map(([k,v])=>k+': '+(v||'')).join('\n');
+  pending={fingerprint,url,payload:{submissionId,firstName:first,lastName:last,email:fd.email,phone:fd.phone,source:'PittsburghSauna.com - Special Savings',tags:['pittsburgh-sauna','sauna-lead'],offer:'$500 Pittsburgh Sauna Duck Bucks',location:fd.preferred_showroom,note,interest:fd.interest,sauna_type:fd.sauna_type,timeline:fd.timeline,zip:fd.zip,preferred_contact:fd.preferred_contact,consent:fd.consent,voucher_code:code,voucher_expires:expires,voucher_url:url}};
+ }
+ button.disabled=true;status.textContent='Saving your request…';
+ try{
+  const response=await fetch('https://hot-tub-factory-outlet.onrender.com/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending.payload),signal:AbortSignal.timeout(60000)});
+  const result=await response.json();
+  if(!response.ok||result.ok!==true||result.saved!==true)throw Error('Lead not confirmed');
+  status.textContent='Your request is saved. Opening your voucher…';
+  window.location.assign(pending.url);
+ }catch(error){status.textContent='We could not confirm your request. Please try again or call 412-326-0361. Your answers have been kept.';button.disabled=false;}
 });
 </script><script src="../assets/bubbles.js?v=20260821-1" defer></script></body></html>
